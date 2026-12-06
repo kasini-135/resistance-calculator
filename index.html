@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Resistor Visual</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f5efe6;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .box {
+      width: 340px;
+      padding: 20px;
+      background: #fffdf9;
+      border: 1px solid #d6c7b2;
+    }
+
+    /* Simple resistor shape */
+    .resistor { display: flex; align-items: center; justify-content: center; margin: 20px 0; }
+    .wire { width: 45px; height: 4px; background: #888; }
+    .body {
+      width: 180px;
+      height: 46px;
+      background: #e6cfa3;
+      border: 1px solid #b59b72;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-around;
+    }
+    .band { width: 12px; height: 100%; background: brown; }
+
+    select { width: 100%; padding: 6px; margin: 6px 0 12px 0; }
+    #output { font-size: 18px; font-weight: bold; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h3>Resistor Color Bands</h3>
+
+    <div class="resistor">
+      <div class="wire"></div>
+      <div class="body">
+        <div class="band" id="v1" style="background: brown;"></div>
+        <div class="band" id="v2" style="background: black;"></div>
+        <div class="band" id="v3" style="background: red;"></div>
+        <div class="band" id="v4" style="background: gold;"></div>
+      </div>
+      <div class="wire"></div>
+    </div>
+
+    <label>Band 1</label>
+    <select id="b1" onchange="updateResistor()">
+      <option value="brown|1" selected>Brown (1)</option>
+      <option value="red|2">Red (2)</option>
+      <option value="orange|3">Orange (3)</option>
+      <option value="yellow|4">Yellow (4)</option>
+      <option value="green|5">Green (5)</option>
+    </select>
+
+    <label>Band 2</label>
+    <select id="b2" onchange="updateResistor()">
+      <option value="black|0" selected>Black (0)</option>
+      <option value="brown|1">Brown (1)</option>
+      <option value="red|2">Red (2)</option>
+      <option value="yellow|4">Yellow (4)</option>
+      <option value="green|5">Green (5)</option>
+    </select>
+
+    <label>Band 3 (Multiplier)</label>
+    <select id="b3" onchange="updateResistor()">
+      <option value="black|1">Black (x1)</option>
+      <option value="brown|10">Brown (x10)</option>
+      <option value="red|100" selected>Red (x100)</option>
+      <option value="orange|1000">Orange (x1k)</option>
+    </select>
+
+    <label>Band 4 (Tolerance)</label>
+    <select id="b4" onchange="updateResistor()">
+      <option value="gold|±5%" selected>Gold (±5%)</option>
+      <option value="silver|±10%">Silver (±10%)</option>
+      <option value="brown|±1%">Brown (±1%)</option>
+    </select>
+
+    <p id="output">Resistance: 1000 Ω ±5%</p>
+  </div>
+
+  <script>
+    function updateResistor() {
+      let [c1, d1] = document.getElementById("b1").value.split("|");
+      let [c2, d2] = document.getElementById("b2").value.split("|");
+      let [c3, mult] = document.getElementById("b3").value.split("|");
+      let [c4, tol] = document.getElementById("b4").value.split("|");
+
+      document.getElementById("v1").style.background = c1;
+      document.getElementById("v2").style.background = c2;
+      document.getElementById("v3").style.background = c3;
+      document.getElementById("v4").style.background = c4;
+
+      let ohms = (Number(d1) * 10 + Number(d2)) * Number(mult);
+      document.getElementById("output").innerText = "Resistance: " + ohms + " Ω " + tol;
+    }
+  </script>
+</body>
+</html>
